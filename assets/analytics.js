@@ -46,14 +46,28 @@
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
   document.head.appendChild(s);
 
-  // Client PDFs -- the waiver and the cancellation policy -- are a real signal
-  // that someone is about to become a client. Filenames only, never a query.
+  // Client PDFs -- the waiver and the cancellation policy -- and email links
+  // (such as Friday class sign-up and direct contact) are real intent signals.
+  // Fixed enums and filenames only, never email addresses or query text.
   document.addEventListener('click', function (e) {
     for (var n = e.target, i = 0; n && i < 5; n = n.parentElement, i++) {
-      if (n.tagName === 'A' && /\.pdf(\?|$)/i.test(n.getAttribute('href') || '')) {
+      if (n.tagName !== 'A') continue;
+      var href = n.getAttribute('href') || '';
+      if (/\.pdf(\?|$)/i.test(href)) {
         gtag('event', 'pdf_open', {
-          file_name: n.getAttribute('href').split('/').pop().split('?')[0]
+          file_name: href.split('/').pop().split('?')[0]
         });
+        return;
+      }
+      if (/^mailto:/i.test(href)) {
+        var context = 'contact';
+        if (n.closest && n.closest('footer')) {
+          context = 'footer';
+        } else if (window.location.pathname.indexOf('/free-class-sign-up') !== -1 &&
+                   /friday/i.test(href)) {
+          context = 'friday_class';
+        }
+        gtag('event', 'email_click', { context: context });
         return;
       }
     }
@@ -66,4 +80,5 @@
  *   consult_error    index.html inline handler   { reason: 'validation' | 'email_format' | 'transport' }
  *   form_submit      assets/forms.js             { form_name: <fixed label> }
  *   pdf_open         here                        { file_name }
+ *   email_click      here                        { context: 'friday_class' | 'footer' | 'contact' }
  */

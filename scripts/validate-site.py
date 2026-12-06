@@ -29,11 +29,14 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.references = []
         self.ids = []
+        self.script_srcs = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if values.get("id"):
             self.ids.append(values["id"])
+        if tag == "script" and values.get("src"):
+            self.script_srcs.append(values["src"])
         for attribute in ("href", "src", "poster"):
             if values.get(attribute):
                 self.references.append(values[attribute])
@@ -63,9 +66,28 @@ def main():
     pages = sorted(ROOT.rglob("*.html"))
     if not pages:
         failures.append("no HTML pages found")
+    analytics_target = (ROOT / "assets" / "analytics.js").resolve()
     for page in pages:
+        rel_page = page.relative_to(ROOT).as_posix()
+        text = page.read_text(encoding="utf-8")
         parser = PageParser()
-        parser.feed(page.read_text(encoding="utf-8"))
+        parser.feed(text)
+        if not (
+            rel_page.startswith(("apps/", "docs/"))
+            or page.name.startswith("google")
+        ):
+            if rel_page == "index.html":
+                if 'src=\\"assets/analytics.js\\"' not in text:
+                    failures.append(f"{rel_page}: missing bundled assets/analytics.js")
+            else:
+                analytics_scripts = [
+                    src for src in parser.script_srcs
+                    if reference_target(page, src) == analytics_target
+                ]
+                if len(analytics_scripts) != 1:
+                    failures.append(
+                        f"{rel_page}: expected 1 assets/analytics.js script tag, found {len(analytics_scripts)}"
+                    )
         duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
         if duplicates:
             failures.append(f"{page.relative_to(ROOT)}: duplicate ids: {', '.join(duplicates)}")
