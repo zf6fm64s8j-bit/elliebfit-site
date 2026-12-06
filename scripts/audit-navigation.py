@@ -128,10 +128,22 @@ def main():
     for route, (_, p) in pages.items():
         if route in launch | drafts and p.canonicals != [ORIGIN + route]:
             failures.append(f'{route}: canonical mismatch {p.canonicals}')
+    allowed_llms_paths = set(launch) | {'/llms-full.txt'}
+    for llms_name in ('llms.txt', 'llms-full.txt'):
+        llms_path = ROOT / llms_name
+        if not llms_path.is_file():
+            failures.append(f'{llms_name}: missing')
+            continue
+        for url in re.findall(r'https://www\.elliebfit\.com[^\s)\]>]+', llms_path.read_text(encoding='utf-8')):
+            parsed = urlsplit(url.rstrip('.,;:'))
+            if parsed.path not in allowed_llms_paths:
+                failures.append(f'{llms_name}: unknown site URL {url}')
+            elif parsed.fragment and parsed.fragment != 'book':
+                failures.append(f'{llms_name}: unexpected fragment {url}')
     http = []
     if args.base_url:
         base = args.base_url.rstrip('/')
-        for target in sorted(set(pages) | resources | {'/robots.txt', '/sitemap.xml', '/llms.txt'}):
+        for target in sorted(set(pages) | resources | {'/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt'}):
             try:
                 with urlopen(base + target, timeout=15) as response:
                     data = response.read()
@@ -151,7 +163,7 @@ def main():
                     served = Page(document, include_runtime=False)
                     if 'noindex' not in ' '.join(served.robots):
                         failures.append(f'{target}: staging {kind} noindex missing')
-            elif target in ('/robots.txt', '/sitemap.xml', '/llms.txt'):
+            elif target in ('/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt'):
                 if data != (ROOT / target.lstrip('/')).read_bytes():
                     failures.append(f'{target}: served crawl file differs from launch candidate')
         for target in ['/does-not-exist-navigation-audit/', '/AGENTS.md', '/HANDOFF.md',

@@ -1,13 +1,14 @@
 """Explicit public-file boundary shared by builds and navigation checks."""
-ARTICLE_ROUTES = ('articles', 'senior-personal-training', 'training-after-joint-replacement',
-                  'golf-fitness-couples', 'parkinsons-exercise-scottsdale')
+ARTICLE_ROUTES = ('articles', 'senior-personal-training', 'strength-training-women-over-40-scottsdale',
+                  'training-after-joint-replacement', 'golf-fitness-couples',
+                  'parkinsons-exercise-scottsdale')
 PUBLIC_ROUTES = ('', 'about-me', 'in-home-personal-training', 'semi-private-personal-training',
                  'virtual-personal-training', 'service-areas', 'pwr-moves', 'rates', 'testimonials',
                  'free-class-sign-up', 'recipes', 'privacy', 'forms', 'forms/client-information',
                  'forms/par-q', 'home', 'classes', 'client-information-form', 'par-q-form',
                  'apps/travel-planner', 'apps/travel-planner/privacy', *ARTICLE_ROUTES)
 PUBLIC_FILES = ('404.html', 'google36fa4f5bebef5fcb.html', 'robots.txt', 'sitemap.xml', 'llms.txt',
-                'favicon.ico', 'og-image.jpg', 'site.webmanifest', 'CNAME', '.nojekyll',
+                'llms-full.txt', 'favicon.ico', 'og-image.jpg', 'site.webmanifest', 'CNAME', '.nojekyll',
                 'docs/liability-waiver.pdf', 'docs/late-cancel-policy.pdf')
 ASSET_EXTENSIONS = {'.js', '.css', '.jpg', '.jpeg', '.png', '.svg', '.webp', '.gif', '.ico',
                     '.woff', '.woff2', '.ttf', '.mp4', '.webm'}

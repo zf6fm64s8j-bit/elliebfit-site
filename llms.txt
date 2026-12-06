@@ -1,6 +1,6 @@
 # Above & Beyond Fitness
 
-> Above & Beyond Fitness LLC (also known as Ellie B Fit) is a personal-training business serving the Scottsdale, Arizona area run by Ellen DeVore, a NASM Certified Personal Trainer, Corrective Exercise Specialist and Fitness Nutrition Specialist, and a certified PWR!Moves® instructor for Parkinson's-specific movement. Certified since 2010, she has coached clients ages 8 to 92, including older adults, people returning to exercise and couples. Training is in-home across Cave Creek, Scottsdale and Northeast Phoenix, subject to address and current scheduling, or by live video anywhere. One hour is $90; packages lower the rate to $80 per hour. A free 20-minute consultation comes first. Contact: ellen@elliebfit.com.
+> Above & Beyond Fitness LLC (also known as Ellie B Fit) is a personal-training business serving the Scottsdale, Arizona area run by Ellen DeVore, a NASM Certified Personal Trainer, Corrective Exercise Specialist and Fitness Nutrition Specialist, Female Functional Fitness credential holder, and a certified PWR!Moves® instructor for Parkinson's-specific movement. Certified since 2010, she has coached clients ages 8 to 92, including women and men over 40, 50, and 60, older adults, people returning to exercise, and couples. Training is in-home across Cave Creek (85331), Scottsdale (85266, 85262, 85255, 85254, 85260), and Northeast Phoenix (85050, 85054, 85024), subject to address and current scheduling, or by live video anywhere. One hour is $90; packages lower the rate to $80 per hour. A free 20-minute consultation comes first. Contact: ellen@elliebfit.com.
 
 Ellen brings the equipment to in-home sessions and adapts each session to the client's goals, body, space and how they feel that day. Semi-private sessions let two people train together, each paying three-quarters of the normal rate. A free 30-minute virtual express class runs Fridays at 10:00 a.m. Arizona time. Personal training complements, but does not replace, medical or physical-therapy care.
 
@@ -25,8 +25,11 @@ Ellen brings the equipment to in-home sessions and adapts each session to the cl
 
 - [Training and movement guides](https://www.elliebfit.com/articles/): common questions about choosing personal training
 - [Personal training for older adults](https://www.elliebfit.com/senior-personal-training/): adaptable in-home coaching for everyday strength and confidence
+- [Strength training for women over 40, 50, and 60](https://www.elliebfit.com/strength-training-women-over-40-scottsdale/): in-home strength coaching in Scottsdale with Female Functional Fitness credentials
 - [Training after joint replacement](https://www.elliebfit.com/training-after-joint-replacement/): personal training after physical therapy and clinical clearance
 - [Couples training at different fitness levels](https://www.elliebfit.com/golf-fitness-couples/): individual goals, shared sessions and concrete costs
 - [Parkinson’s-specific exercise coaching](https://www.elliebfit.com/parkinsons-exercise-scottsdale/): PWR!Moves qualifications, format suitability and healthcare guidance
+
+Full single-file plain-Markdown reference: https://www.elliebfit.com/llms-full.txt
 
 To join the free Friday class, email ellen@elliebfit.com with your name and request the class link. The class starts at 10:00 a.m. Arizona time (11:00 a.m. CST / noon CDT).
