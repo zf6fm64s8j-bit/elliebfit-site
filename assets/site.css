@@ -191,6 +191,21 @@ table.nutrition{ border-collapse:collapse; width:100%; max-width:var(--measure);
 table.nutrition td{ border-bottom:1px solid var(--peach); padding:.5rem .3rem; }
 table.nutrition td:last-child{ text-align:right; color:var(--muted); }
 
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+.table-wrap{ overflow-x:auto; max-width:var(--measure); margin:1rem 0;
+  border:1px solid var(--peach); border-radius:var(--r-card); background:var(--card); }
+table.rates{ border-collapse:collapse; width:100%; font-size:.95rem; }
+table.rates th, table.rates td{ border-bottom:1px solid var(--peach);
+  padding:.65rem .85rem; text-align:left; }
+table.rates thead th{ font-family:var(--display); font-weight:700; font-size:.95rem;
+  letter-spacing:.04em; text-transform:uppercase; background:var(--field);
+  color:var(--sage-deep); }
+table.rates tbody th{ font-weight:600; color:var(--ink); }
+table.rates tr:last-child th, table.rates tr:last-child td{ border-bottom:none; }
+table.rates td, table.rates thead th:not(:first-child){ text-align:right; }
+
 /* ---------- footer ---------- */
 
 footer.site{
