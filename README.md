@@ -11,7 +11,7 @@ readback.
 python3 scripts/validate-site.py
 ```
 
-GitHub Actions runs this deterministic local validation separately from the Pages deployment.
+Run `./scripts/verify.sh` before every push; the Pages workflow runs it again before it publishes.
 
 - **Homepage** — `index.html`, a bundled artifact (~180 KB) whose styles, scripts and template are
   inlined. Photos and fonts are **not** inlined: they load from `assets/photos/` and `assets/fonts/`
